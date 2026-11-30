@@ -572,6 +572,8 @@ namespace Kimgane::Client
             auto& state = mObjects[message.playerId];
             state = {true, ObjectType::Player, message.x, message.y, message.z, message.yaw, 0, 0,
                      message.mutation, message.moveSpeed};
+            state.mCurrentMp = message.currentMp;
+            state.mMaxMp = message.maxMp;
             //디버깅용
             // std::cout << "[Mutation RECV] S2C_AVATAR_INFO playerId=" << message.playerId
             //           << " value=" << state.mMutation << std::endl;
@@ -597,6 +599,8 @@ namespace Kimgane::Client
             auto& state = mObjects[message.objectId];
             state = {true, message.objectType, message.x, message.y, message.z, message.yaw,
                      message.maxHp, message.currentHp, message.mutation, message.moveSpeed};
+            state.mCurrentMp = message.currentMp;
+            state.mMaxMp = message.maxMp;
             //디버깅용
             // if (state.mType == ObjectType::Player)
             //     std::cout << "[Mutation RECV] S2C_ADD_OBJECT playerId=" << message.objectId
@@ -623,6 +627,8 @@ namespace Kimgane::Client
             //               << " value=" << message.mutation << std::endl;
             state.mMutation = message.mutation;
             state.mMoveSpeed = message.moveSpeed;
+            state.mCurrentMp = message.currentMp;
+            state.mMaxMp = message.maxMp;
             if (IsCharacter(state.mType))
                 mLocationUpdates.push({message.objectId, state.mX, state.mY, state.mZ, state.mYaw});
             break;
