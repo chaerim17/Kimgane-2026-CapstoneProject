@@ -234,6 +234,9 @@
     <ClCompile Include="src\UI\InventoryUiCommon.cpp">
       <Filter>UI</Filter>
     </ClCompile>
+    <ClCompile Include="src\UI\PlayerHitFeedback.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
     <ClCompile Include="src\UI\PlayerHud.cpp">
       <Filter>UI</Filter>
     </ClCompile>
@@ -501,6 +504,9 @@
     <ClInclude Include="src\UI\InventoryUiSettings.h">
       <Filter>UI</Filter>
     </ClInclude>
+    <ClInclude Include="src\UI\PlayerHitFeedback.h">
+      <Filter>UI</Filter>
+    </ClInclude>
     <ClInclude Include="src\UI\PlayerHud.h">
       <Filter>UI</Filter>
     </ClInclude>
@@ -520,6 +526,9 @@
     </None>
     <None Include="..\Shared\Terrain\terrain_100x100.raw">
       <Filter>Assets</Filter>
+    </None>
+    <None Include="..\Assets\Shaders\Lighting.hlsli">
+      <Filter>Shaders</Filter>
     </None>
     <None Include="..\Assets\Shaders\LitColor.hlsl">
       <Filter>Shaders</Filter>
