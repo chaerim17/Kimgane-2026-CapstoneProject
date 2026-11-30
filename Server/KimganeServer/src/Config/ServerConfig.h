@@ -7,6 +7,12 @@ constexpr int NPC_COUNT = 100;
 constexpr int MOVE_INTERVAL_MS = 1000; // NPC 이동 간격
 constexpr int TIMER_INTERVAL_MS = 50;
 
+namespace PlayerMpSettings
+{
+inline constexpr float MAX_MP = 100.0F;
+inline constexpr float INITIAL_MP = MAX_MP;
+}
+
 namespace PlayerMutationSettings
 {
 inline constexpr float MIN_VALUE = 0.0F;

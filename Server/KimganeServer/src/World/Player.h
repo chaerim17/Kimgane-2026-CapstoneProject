@@ -59,6 +59,9 @@ public:
         return ChipEquipStatus::InvalidItem;
     }
 
+    [[nodiscard]] float GetMp() const noexcept { return mMp; }
+    [[nodiscard]] float GetMaxMp() const noexcept { return PlayerMpSettings::MAX_MP; }
+
     [[nodiscard]] float GetMutation() const noexcept { return mMutation; }
 
     [[nodiscard]] float GetMoveSpeedMultiplier() const noexcept
@@ -102,6 +105,7 @@ public:
     Kimgane::Shared::Physics::RigidbodyState mMovementState;
 
 private:
+    float mMp = PlayerMpSettings::INITIAL_MP;
     float mMutation = PlayerMutationSettings::INITIAL_VALUE;
     Inventory mInventory;
     bool mIsBarrierActive = false;
