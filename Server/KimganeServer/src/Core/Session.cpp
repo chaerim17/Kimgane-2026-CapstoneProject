@@ -120,6 +120,8 @@ void Session::SendAvatarInfo(const Player& player)
     packet.yaw = player.GetYawRad();
     packet.mutation = player.GetMutation();
     packet.moveSpeed = player.GetMoveSpeedMultiplier();
+    packet.currentMp = player.GetMp();
+    packet.maxMp = player.GetMaxMp();
     //디버깅용
     // std::cout << "[Mutation SEND] S2C_AVATAR_INFO playerId=" << packet.playerId
     //           << " value=" << packet.mutation << std::endl;
@@ -193,6 +195,8 @@ void Session::SendMoveObject(const GameObject& object)
         const auto& player = static_cast<const Player&>(object);
         packet.mutation = player.GetMutation();
         packet.moveSpeed = player.GetMoveSpeedMultiplier();
+        packet.currentMp = player.GetMp();
+        packet.maxMp = player.GetMaxMp();
     }
     DoSend(sizeof(packet), reinterpret_cast<char*>(&packet));
 }
@@ -217,6 +221,8 @@ void Session::SendAddObject(const GameObject& object, int maxHp, int currentHp)
         const auto& player = static_cast<const Player&>(object);
         packet.mutation = player.GetMutation();
         packet.moveSpeed = player.GetMoveSpeedMultiplier();
+        packet.currentMp = player.GetMp();
+        packet.maxMp = player.GetMaxMp();
         //디버깅용
         // std::cout << "[Mutation SEND] S2C_ADD_OBJECT playerId=" << packet.objectId
         //           << " recipientId=" << GetId() << " value=" << packet.mutation << std::endl;
