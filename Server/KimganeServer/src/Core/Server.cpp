@@ -219,6 +219,15 @@ void Server::TimerThread()
 
             // 직전 충돌 보정 위치 기준 이번 이동 패킷에 같은 변이 상태를 적용
             player->UpdateMutation(DELTA_TIME, player->mIsPurifying);
+            if (player->UpdateBarrierMp(DELTA_TIME))
+            {
+                // MP 고갈로 해제된 방벽 상태를 본인과 다른 플레이어에게 전달
+                for (const auto& recipient : GetSessions())
+                {
+                    if (recipient && recipient->IsConnected())
+                        recipient->SendBarrierState(*player);
+                }
+            }
             //디버깅용
             // if (logPurification && player->mIsPurifying)
                 // std::cout << "[Purification] active playerId=" << player->GetId()

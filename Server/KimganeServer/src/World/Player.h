@@ -30,7 +30,7 @@ public:
     // 방벽 방향은 카메라의 수평 방향이므로 캐릭터 회전과 별도로 저장함.
     void SetBarrierState(bool isActive, float yaw)
     {
-        mIsBarrierActive = isActive;
+        mIsBarrierActive = isActive && mMp > 0.0F;
         mBarrierYaw = yaw;
     }
 
@@ -57,6 +57,20 @@ public:
         case EquipStatus::PowerExceeded: return ChipEquipStatus::PowerExceeded;
         }
         return ChipEquipStatus::InvalidItem;
+    }
+
+    // MP 고갈로 방벽이 해제된 경우에만 true를 반환해 상태 전송에 사용함.
+    [[nodiscard]] bool UpdateBarrierMp(float deltaTimeSec)
+    {
+        if (!mIsBarrierActive || !std::isfinite(deltaTimeSec) || deltaTimeSec <= 0.0F)
+            return false;
+
+        mMp = std::max(0.0F, mMp - PlayerMpSettings::BARRIER_MP_COST_PER_SECOND * deltaTimeSec);
+        if (mMp > 0.0F)
+            return false;
+
+        mIsBarrierActive = false;
+        return true;
     }
 
     [[nodiscard]] float GetMp() const noexcept { return mMp; }

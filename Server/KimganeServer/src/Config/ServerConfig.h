@@ -11,6 +11,7 @@ namespace PlayerMpSettings
 {
 inline constexpr float MAX_MP = 100.0F;
 inline constexpr float INITIAL_MP = MAX_MP;
+inline constexpr float BARRIER_MP_COST_PER_SECOND = 10.0F; // 임시: MP 100으로 약 10초 유지
 }
 
 namespace PlayerMutationSettings
