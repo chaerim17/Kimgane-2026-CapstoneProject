@@ -30,7 +30,7 @@ public:
     // 방벽 방향은 카메라의 수평 방향이므로 캐릭터 회전과 별도로 저장함.
     void SetBarrierState(bool isActive, float yaw)
     {
-        mIsBarrierActive = isActive;
+        mIsBarrierActive = isActive && (mIsBarrierActive || mMp > PlayerMpSettings::BARRIER_MIN_START_MP);
         mBarrierYaw = yaw;
     }
 
@@ -58,6 +58,35 @@ public:
         }
         return ChipEquipStatus::InvalidItem;
     }
+
+    // MP 고갈로 방벽이 해제된 경우에만 true를 반환해 상태 전송에 사용함.
+    [[nodiscard]] bool UpdateBarrierMp(float deltaTimeSec)
+    {
+        if (!std::isfinite(deltaTimeSec) || deltaTimeSec <= 0.0F)
+            return false;
+
+        if (!mIsBarrierActive)
+        {
+            mMp = std::min(PlayerMpSettings::MAX_MP, mMp + PlayerMpSettings::MP_RECOVERY_PER_SECOND * deltaTimeSec);
+            if (mMp >= PlayerMpSettings::MAX_MP)
+                mPendingBarrierMpCost = 0.0F;
+            return false;
+        }
+
+        // 1 MP 미만의 소모량은 다음 갱신까지 누적함.
+        mPendingBarrierMpCost += PlayerMpSettings::BARRIER_MP_COST_PER_SECOND * deltaTimeSec;
+        const float cost = std::floor(mPendingBarrierMpCost);
+        mPendingBarrierMpCost -= cost;
+        mMp = std::max(0.0F, mMp - cost);
+        if (mMp > 0.0F)
+            return false;
+
+        mIsBarrierActive = false;
+        return true;
+    }
+
+    [[nodiscard]] float GetMp() const noexcept { return mMp; }
+    [[nodiscard]] float GetMaxMp() const noexcept { return PlayerMpSettings::MAX_MP; }
 
     [[nodiscard]] float GetMutation() const noexcept { return mMutation; }
 
@@ -102,6 +131,8 @@ public:
     Kimgane::Shared::Physics::RigidbodyState mMovementState;
 
 private:
+    float mMp = PlayerMpSettings::INITIAL_MP;
+    float mPendingBarrierMpCost = 0.0F;
     float mMutation = PlayerMutationSettings::INITIAL_VALUE;
     Inventory mInventory;
     bool mIsBarrierActive = false;

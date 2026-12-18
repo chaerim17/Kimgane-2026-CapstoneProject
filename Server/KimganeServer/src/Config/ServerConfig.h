@@ -7,6 +7,15 @@ constexpr int NPC_COUNT = 100;
 constexpr int MOVE_INTERVAL_MS = 1000; // NPC 이동 간격
 constexpr int TIMER_INTERVAL_MS = 50;
 
+namespace PlayerMpSettings
+{
+inline constexpr float MAX_MP = 100.0F;
+inline constexpr float INITIAL_MP = MAX_MP;
+inline constexpr float BARRIER_MIN_START_MP = 10.0F; // 이 값보다 높아야 전개 가능
+inline constexpr float BARRIER_MP_COST_PER_SECOND = 10.0F; // 임시: MP 100으로 약 10초 유지
+inline constexpr float MP_RECOVERY_PER_SECOND = 5.0F;
+}
+
 namespace PlayerMutationSettings
 {
 inline constexpr float MIN_VALUE = 0.0F;

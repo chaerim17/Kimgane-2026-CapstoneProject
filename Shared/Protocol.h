@@ -197,6 +197,8 @@ struct S2C_AvatarInfo
     float yaw;
     float mutation;
     float moveSpeed;
+    float currentMp; // 플레이어 현재 MP. NPC 등은 0
+    float maxMp; // 플레이어 최대 MP. NPC 등은 0
 };
 
 struct S2C_AddObject
@@ -218,6 +220,8 @@ struct S2C_AddObject
     int currentHp;
     float mutation; // 플레이어 변이 수치
     float moveSpeed;
+    float currentMp; // 플레이어 현재 MP. NPC 등은 0
+    float maxMp; // 플레이어 최대 MP. NPC 등은 0
 };
 
 struct S2C_RemoveObject
@@ -242,6 +246,8 @@ struct S2C_MoveObject
     float yaw;
     float mutation; // 플레이어 변이 수치
     float moveSpeed;
+    float currentMp; // 플레이어 현재 MP. NPC 등은 0
+    float maxMp; // 플레이어 최대 MP. NPC 등은 0
 };
 
 struct S2C_Rotate

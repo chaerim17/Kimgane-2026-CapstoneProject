@@ -31,6 +31,9 @@ namespace Kimgane::Client
         // 서버가 알려준 방벽 상태. 캐릭터 방향 mYaw와 별도로 사용함.
         bool mIsBarrierActive = false;
         float mBarrierYaw = 0.0F;
+
+        float mCurrentMp = 0.0F;
+        float mMaxMp = 0.0F;
     };
 
     struct LocationUpdate 
@@ -120,6 +123,18 @@ namespace Kimgane::Client
         {
             const auto* object = FindObject(objectId);
             return object ? object->mMaxHp : 0;
+        }
+
+        [[nodiscard]] float GetCurrentMp(int objectId) const noexcept
+        {
+            const auto* object = FindObject(objectId);
+            return object ? object->mCurrentMp : 0.0F;
+        }
+
+        [[nodiscard]] float GetMaxMp(int objectId) const noexcept
+        {
+            const auto* object = FindObject(objectId);
+            return object ? object->mMaxMp : 0.0F;
         }
 
         int GetMyPlayerId() const noexcept {
