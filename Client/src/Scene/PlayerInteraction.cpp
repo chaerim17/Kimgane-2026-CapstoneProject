@@ -37,9 +37,9 @@ const char* ToItemName(ItemId itemId) noexcept
     {
     case ItemId::HpPotion:
         return "체력 포션";
-    case ItemId::Chip:
+    case ItemId::BarrierChip:
         return "방벽 칩";
-    case ItemId::DetectionChip:
+    case ItemId::DetectionPulseChip:
         return "스캔 칩";
     case ItemId::Armor:
         return "방어구";

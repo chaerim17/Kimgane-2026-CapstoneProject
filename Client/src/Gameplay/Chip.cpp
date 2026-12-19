@@ -12,7 +12,7 @@ namespace
 using Kimgane::Shared::Items::CHIP_MAX_POWER;
 using Kimgane::Shared::Items::GetItemChipPowerCost;
 
-constexpr std::array LOCAL_TEST_CHIPS{ItemId::Chip, ItemId::DetectionChip};
+constexpr std::array LOCAL_TEST_CHIPS{ItemId::BarrierChip, ItemId::DetectionPulseChip};
 } // namespace
 
 bool IsEquipped(const Slots& slots, ItemId itemId) noexcept

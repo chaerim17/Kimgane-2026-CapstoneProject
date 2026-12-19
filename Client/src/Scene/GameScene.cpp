@@ -198,7 +198,7 @@ const GameObject* GameScene::FindDetectionTarget(int objectId) const noexcept
 
 void GameScene::UpdateDetectionPulse(bool canActivate)
 {
-    const bool requested = mInputManager != nullptr && IsChipEquipped(ItemId::DetectionChip) &&
+    const bool requested = mInputManager != nullptr && IsChipEquipped(ItemId::DetectionPulseChip) &&
                            mInputManager->WasKeyPressed(InputKey::UseScanChip);
     const bool usesNetwork = UsesNetworkInput();
     const bool disconnected = usesNetwork && (mNetworkManager == nullptr || !mNetworkManager->IsConnected());
@@ -268,7 +268,7 @@ void GameScene::Update(float deltaTimeSec, double physicsElapsedTimeSec)
     }
     mInteraction.UpdateQuickSlotSelection();
 
-    const bool barrierEquipped = IsChipEquipped(ItemId::Chip);
+    const bool barrierEquipped = IsChipEquipped(ItemId::BarrierChip);
     const InputState input = mInputManager != nullptr ? mInputManager->GetState() : InputState{};
     const bool barrierRequested = IsBarrierRequested(barrierEquipped);
 
@@ -472,7 +472,7 @@ void GameScene::UpdateNetworkBarriers(float deltaTimeSec, bool canActivate)
     }
 
     mNetworkObjects.UpdateRemoteBarriers(deltaTimeSec);
-    const bool active = canActivate && IsBarrierRequested(IsChipEquipped(ItemId::Chip));
+    const bool active = canActivate && IsBarrierRequested(IsChipEquipped(ItemId::BarrierChip));
     const float yawRad = active ? GetBarrierYawRad() : mLastSentBarrierYawRad;
     mBarrierDirectionSendCooldownSec = std::max(0.0F, mBarrierDirectionSendCooldownSec - deltaTimeSec);
     const float yawDeltaRad = std::remainder(yawRad - mLastSentBarrierYawRad, 2.0F * CameraSettings::PI);
@@ -603,8 +603,8 @@ PlayerHudState GameScene::BuildPlayerHudState() const
 
     if (state.interactionPrompt == nullptr)
     {
-        const bool hasBarrier = IsChipEquipped(ItemId::Chip);
-        const bool hasScan = IsChipEquipped(ItemId::DetectionChip);
+        const bool hasBarrier = IsChipEquipped(ItemId::BarrierChip);
+        const bool hasScan = IsChipEquipped(ItemId::DetectionPulseChip);
         const bool scanCoolingDown = mDetectionPulse.IsCoolingDown();
         if (hasBarrier)
         {
