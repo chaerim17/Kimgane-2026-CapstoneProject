@@ -86,8 +86,8 @@ inline constexpr wchar_t INTERACTION_PROMPT_OPEN_ITEM_BOX_TEXT[] = L"[F] 상자 
     {
     case ItemId::HpPotion:
         return L"Assets/Textures/UI/Inventory/hp-potion.png";
-    case ItemId::Chip:
-        return L"Assets/Textures/UI/Inventory/chip.png";
+    case ItemId::BarrierChip:
+        return L"Assets/Textures/UI/Inventory/barrier-chip.png";
     case ItemId::Armor:
         return L"Assets/Textures/UI/Inventory/armor.png";
     case ItemId::PuriSyringe:
@@ -98,7 +98,7 @@ inline constexpr wchar_t INTERACTION_PROMPT_OPEN_ITEM_BOX_TEXT[] = L"[F] 상자 
         return L"Assets/Textures/UI/Inventory/lower-body-armor.png";
     case ItemId::AssaultRifle:
         return L"Assets/Textures/UI/Inventory/assault-rifle.png";
-    case ItemId::DetectionChip:
+    case ItemId::DetectionPulseChip:
         return L"Assets/Textures/UI/Inventory/enemy-detection-chip-purple.png";
     default:
         return nullptr;
