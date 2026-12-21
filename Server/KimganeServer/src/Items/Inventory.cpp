@@ -9,13 +9,13 @@ bool Inventory::TryAdd(const ItemReward& reward)
     switch (reward.itemId)
     {
     case ItemId::HpPotion:
-    case ItemId::Chip:
+    case ItemId::BarrierChip:
     case ItemId::Armor:
     case ItemId::PuriSyringe:
     case ItemId::Helmet:
     case ItemId::LowerBodyArmor:
     case ItemId::AssaultRifle:
-    case ItemId::DetectionChip:
+    case ItemId::DetectionPulseChip:
         break;
     default:
         return false;

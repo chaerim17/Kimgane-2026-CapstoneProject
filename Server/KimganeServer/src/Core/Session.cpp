@@ -133,8 +133,8 @@ void Session::SendInventoryState(const Player& player)
     using ItemId = Inventory::ItemId;
     // 패킷에는 현재 정의된 아이템 8종을 모두 담음
     constexpr ItemId itemIds[] = {
-        ItemId::HpPotion, ItemId::Chip, ItemId::Armor, ItemId::PuriSyringe,
-        ItemId::Helmet, ItemId::LowerBodyArmor, ItemId::AssaultRifle, ItemId::DetectionChip
+        ItemId::HpPotion, ItemId::BarrierChip, ItemId::Armor, ItemId::PuriSyringe,
+        ItemId::Helmet, ItemId::LowerBodyArmor, ItemId::AssaultRifle, ItemId::DetectionPulseChip
     };
     S2C_InventoryState packet{};
     // 아이템을 추가할 때 전송 목록과 패킷 배열 크기를 함께 수정하도록 확인함
