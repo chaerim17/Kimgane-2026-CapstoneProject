@@ -331,6 +331,7 @@ struct InventoryItemState
 {
     Kimgane::Shared::Items::ItemId itemId; // 아이템 종류 식별용
     std::uint64_t quantity; // 장착 중인 개수를 포함한 총 보유 수량임
+    std::uint64_t unequippedQuantity; // 장착 중인 개수를 제외한 가방 수량임
 };
 
 // 로그인 직후 본인에게 보내는 인벤토리 전체 상태임

@@ -49,6 +49,13 @@ Inventory::Quantity Inventory::GetQuantity(ItemId itemId) const noexcept
     return it->second;
 }
 
+Inventory::Quantity Inventory::GetUnequippedQuantity(ItemId itemId) const noexcept
+{
+    const auto owned = GetQuantity(itemId);
+    const auto equipped = GetEquippedQuantity(itemId);
+    return owned > equipped ? owned - equipped : 0;
+}
+
 const std::map<Inventory::ItemId, Inventory::Quantity>& Inventory::GetItems() const noexcept
 {
     return mItems;

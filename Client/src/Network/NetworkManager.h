@@ -92,6 +92,12 @@ namespace Kimgane::Client
             const auto it = mInventory.find(itemId);
             return it == mInventory.end() ? 0 : it->second;
         }
+        // 서버가 보낸 가방 수량. 장착 중인 개수는 제외함.
+        [[nodiscard]] std::uint64_t GetUnequippedItemQuantity(Kimgane::Shared::Items::ItemId itemId) const noexcept
+        {
+            const auto it = mUnequippedInventory.find(itemId);
+            return it == mUnequippedInventory.end() ? 0 : it->second;
+        }
         // 처음 획득한 순서대로 쌓인 아이템 목록 (같은 아이템을 또 얻으면 순서는 그대로, 수량만 늘어남.
         // 다 써서 0이 되면 목록에서 빠지고, 다시 얻으면 맨 뒤에 붙음)
         [[nodiscard]] const std::vector<Kimgane::Shared::Items::ItemId>& GetItemAcquireOrder() const noexcept
@@ -165,6 +171,7 @@ namespace Kimgane::Client
         std::unordered_map<int, ObjectState> mObjects;
         // 서버가 알려 준 총 보유량을 저장
         std::unordered_map<Kimgane::Shared::Items::ItemId, std::uint64_t> mInventory;
+        std::unordered_map<Kimgane::Shared::Items::ItemId, std::uint64_t> mUnequippedInventory;
         // 클라에서만 기억하는 획득 순서 (서버는 순서를 모름 → 재접속하면 초기화)
         std::vector<Kimgane::Shared::Items::ItemId> mItemAcquireOrder;
         std::array<Kimgane::Shared::Items::ItemId, Kimgane::Shared::Items::EQUIPMENT_SLOT_COUNT> mEquipment{};

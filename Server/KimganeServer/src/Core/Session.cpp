@@ -144,7 +144,10 @@ void Session::SendInventoryState(const Player& player)
     const auto& inventory = player.GetInventory();
     // 미보유 아이템도 수량 0으로 담아 클라의 기존 목록을 초기화할 수 있게 함
     for (std::size_t i = 0; i < sizeof(itemIds) / sizeof(itemIds[0]); ++i)
-        packet.items[i] = {itemIds[i], inventory.GetQuantity(itemIds[i])};
+    {
+        const auto itemId = itemIds[i];
+        packet.items[i] = {itemId, inventory.GetQuantity(itemId), inventory.GetUnequippedQuantity(itemId)};
+    }
     // 보유 수량만으로는 장착 여부를 알 수 없어 슬롯별 장착 ID도 함께 담음
     for (std::size_t i = 0; i < inventory.GetEquipment().size(); ++i)
         packet.equipment[i] = inventory.GetEquipment()[i];

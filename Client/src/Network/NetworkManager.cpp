@@ -115,6 +115,7 @@ namespace Kimgane::Client
         mIsConnected = false;
         mObjects.clear();
         mInventory.clear();
+        mUnequippedInventory.clear();
         mItemAcquireOrder.clear();
         mEquipment = {};
         mChips = {};
@@ -547,8 +548,13 @@ namespace Kimgane::Client
                 return mInventory.find(itemId) == mInventory.end();
             });
             // 서버의 총 보유량으로 덮어씀. 새 항목은 패킷 순서대로 추가됨
+            mUnequippedInventory.clear();
             for (const auto& item : message.items)
+            {
                 SetItemQuantity(item.itemId, item.quantity);
+                if (item.unequippedQuantity > 0)
+                    mUnequippedInventory[item.itemId] = item.unequippedQuantity;
+            }
             for (std::size_t i = 0; i < mEquipment.size(); ++i)
                 mEquipment[i] = message.equipment[i];
             for (std::size_t i = 0; i < mChips.size(); ++i)
