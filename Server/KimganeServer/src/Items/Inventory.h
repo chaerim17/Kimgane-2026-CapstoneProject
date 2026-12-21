@@ -23,6 +23,7 @@ public:
     [[nodiscard]] bool UseItem(ItemId itemId);
     // 해당 아이템의 총 보유 수량 반환함
     [[nodiscard]] Quantity GetQuantity(ItemId itemId) const noexcept;
+    [[nodiscard]] Quantity GetUnequippedQuantity(ItemId itemId) const noexcept;
     // 전체 보유 목록을 복사 없이 읽을 수 있도록 반환함
     [[nodiscard]] const std::map<ItemId, Quantity>& GetItems() const noexcept;
 

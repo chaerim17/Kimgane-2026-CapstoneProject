@@ -10,16 +10,13 @@ enum class ItemId : std::uint16_t
 {
     None = 0,
     HpPotion = 1,
-    Chip = 2,
-    Armor = 3,
-    PuriSyringe = 4,
-    Helmet = 5,
-    LowerBodyArmor = 6,
-    AssaultRifle = 7,
-    DetectionChip = 8,
-    // 서버 칩 브랜치의 이름도 같은 아이템을 가리키도록 유지
-    DetectionPulseChip = DetectionChip,
-    BarrierChip = Chip
+    Armor = 2,
+    PuriSyringe = 3,
+    Helmet = 4,
+    LowerBodyArmor = 5,
+    AssaultRifle = 6,
+    DetectionPulseChip = 7,
+    BarrierChip = 8
 };
 
 // 클라이언트 장비 창의 머리·상체·하체·무기 순서와 일치함
@@ -58,10 +55,9 @@ inline constexpr int CHIP_MAX_POWER = 10;
 {
     switch (itemId)
     {
-    case ItemId::Chip:
+    case ItemId::BarrierChip:
+    case ItemId::DetectionPulseChip:
         return 3;
-    case ItemId::DetectionChip:
-        return 3; // 탐지칩 전력은 우선 기존 칩과 동일하게 설정함
     default:
         return 0;
     }

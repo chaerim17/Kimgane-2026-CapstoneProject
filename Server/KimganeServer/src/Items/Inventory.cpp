@@ -9,13 +9,13 @@ bool Inventory::TryAdd(const ItemReward& reward)
     switch (reward.itemId)
     {
     case ItemId::HpPotion:
-    case ItemId::Chip:
+    case ItemId::BarrierChip:
     case ItemId::Armor:
     case ItemId::PuriSyringe:
     case ItemId::Helmet:
     case ItemId::LowerBodyArmor:
     case ItemId::AssaultRifle:
-    case ItemId::DetectionChip:
+    case ItemId::DetectionPulseChip:
         break;
     default:
         return false;
@@ -47,6 +47,13 @@ Inventory::Quantity Inventory::GetQuantity(ItemId itemId) const noexcept
         return 0;
 
     return it->second;
+}
+
+Inventory::Quantity Inventory::GetUnequippedQuantity(ItemId itemId) const noexcept
+{
+    const auto owned = GetQuantity(itemId);
+    const auto equipped = GetEquippedQuantity(itemId);
+    return owned > equipped ? owned - equipped : 0;
 }
 
 const std::map<Inventory::ItemId, Inventory::Quantity>& Inventory::GetItems() const noexcept
